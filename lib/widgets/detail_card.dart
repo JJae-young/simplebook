@@ -3,33 +3,50 @@ import 'package:flutter/material.dart';
 class DetailCard extends StatelessWidget {
   final String title;
   final String amount;
+  final String time;
   final Color bgColor;
   final Color amountColor;
+  final VoidCallback onDelete;
 
   const DetailCard({
-    Key? key,
+    super.key,
     required this.title,
     required this.amount,
+    required this.time,
     required this.bgColor,
     required this.amountColor,
-  }) : super(key: key);
+    required this.onDelete,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(18),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
         color: bgColor,
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(title, style: TextStyle(fontSize: 16)),
-          Text(
-            amount,
-            style: TextStyle(fontSize: 16, color: amountColor, fontWeight: FontWeight.bold),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title, style: const TextStyle(fontSize: 16)),
+              const SizedBox(height: 4),
+              Text(time, style: const TextStyle(color: Colors.grey)),
+            ],
           ),
+          Row(
+            children: [
+              Text(amount,
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: amountColor)),
+              IconButton(
+                icon: const Icon(Icons.delete, color: Colors.black54),
+                onPressed: onDelete,
+              )
+            ],
+          )
         ],
       ),
     );

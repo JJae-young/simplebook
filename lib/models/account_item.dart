@@ -1,8 +1,8 @@
 class AccountItem {
   String title;
   int amount;
-  String date; // "2024-03-15"
-  String time; // "14:30"
+  String date;
+  String time;
 
   AccountItem({
     required this.title,
@@ -11,21 +11,19 @@ class AccountItem {
     required this.time,
   });
 
-  Map<String, dynamic> toJson() {
-    return {
-      "title": title,
-      "amount": amount,
-      "date": date,
-      "time": time,
-    };
-  }
+  Map<String, dynamic> toJson() => {
+    'title': title,
+    'amount': amount,
+    'date': date,
+    'time': time,
+  };
 
   factory AccountItem.fromJson(Map<String, dynamic> json) {
     return AccountItem(
-      title: json["title"],
-      amount: json["amount"],
-      date: json["date"],
-      time: json["time"],
+      title: json['title'],
+      amount: json['amount'],
+      date: json['date'],
+      time: json['time'],
     );
   }
 }

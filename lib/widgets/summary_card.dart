@@ -6,32 +6,28 @@ class SummaryCard extends StatelessWidget {
   final Color color;
 
   const SummaryCard({
-    Key? key,
+    super.key,
     required this.title,
     required this.amount,
     required this.color,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 14),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
+        color: color.withOpacity(0.1),
         borderRadius: BorderRadius.circular(12),
-        color: Colors.grey.shade100,
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: TextStyle(fontSize: 14)),
-          SizedBox(height: 3),
-          Text(
-            amount,
-            style: TextStyle(
-              color: color,
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-            ),
-          )
+          Text(title,
+              style: TextStyle(fontSize: 14, color: color, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 8),
+          Text(amount,
+              style: TextStyle(fontSize: 18, color: color, fontWeight: FontWeight.bold)),
         ],
       ),
     );
