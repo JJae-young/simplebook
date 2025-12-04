@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "the-most-simplest-book"
+  }
+}
+firebase deploy --only hostingㅇㄹ
